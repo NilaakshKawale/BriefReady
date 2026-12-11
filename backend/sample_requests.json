@@ -1,0 +1,52 @@
+[
+  {
+    "id": "req-01",
+    "title": "Vague Marketing Website",
+    "raw_request": "Hi! Can you build a modern website for our dental clinic quickly? It should look clean and professional and let patients reach out to us."
+  },
+  {
+    "id": "req-02",
+    "title": "E-commerce Redesign",
+    "raw_request": "We want to revamp our Shopify store before the holiday sale next month. Needs better UX, faster checkout, and mobile optimization. Budget is flexible if it's worth it."
+  },
+  {
+    "id": "req-03",
+    "title": "SaaS Landing Page",
+    "raw_request": "Need a 5-page marketing site for our AI analytics startup by March 15. Must include Home, Features, Pricing, About, and Contact with HubSpot form integration. We already have brand guidelines."
+  },
+  {
+    "id": "req-04",
+    "title": "Mobile App MVP",
+    "raw_request": "Looking for someone to build a simple fitness tracking app like Strava but for yoga. Need iOS and Android ASAP. Let me know your quote."
+  },
+  {
+    "id": "req-05",
+    "title": "Portfolio Site",
+    "raw_request": "Hey, I'm an architect and need an aesthetic portfolio site to showcase 12 projects with high-res photos. Hoping to launch in 3 weeks. Budget around $1,500."
+  },
+  {
+    "id": "req-06",
+    "title": "Restaurant Ordering",
+    "raw_request": "Our cafe needs online ordering and table booking on our website. Nothing too complicated, just something easy for customers to use on phones."
+  },
+  {
+    "id": "req-07",
+    "title": "Internal Dashboard",
+    "raw_request": "We need an admin portal for our logistics team to track shipments, export CSV reports, and manage drivers. Should be secure and scalable."
+  },
+  {
+    "id": "req-08",
+    "title": "Event Microsite",
+    "raw_request": "Putting together a conference site for DevFest in October. Needs speaker lineup, schedule, and ticket links. Content will be ready later."
+  },
+  {
+    "id": "req-09",
+    "title": "Nonprofit Donation Site",
+    "raw_request": "Can you refresh our charity website? Right now it feels outdated. We want recurring donations via Stripe and a volunteer signup form."
+  },
+  {
+    "id": "req-10",
+    "title": "Course Platform",
+    "raw_request": "I want to sell my 6-week photography course online with video lessons, student login, and quizzes. Need it up and running smoothly before summer."
+  }
+]
