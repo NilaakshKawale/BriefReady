@@ -293,6 +293,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      {loading && <PixelBatLoader />}
+      <div className={loading ? "pointer-events-none select-none blur-sm transition-all" : "transition-all"}>
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div>
@@ -447,9 +449,6 @@ export default function App() {
             </div>
           )}
         </section>
-
-        {/* Pixel Bat Loading Animation */}
-        {loading && <PixelBatLoader />}
 
         {/* Stages 2-5: Classification, Brief, Questions */}
         {!loading && analysis && editableBrief && (
@@ -886,6 +885,7 @@ export default function App() {
           onLoadEntry={handleLoadHistoryEntry}
         />
       </main>
+      </div>
     </div>
   );
 }
