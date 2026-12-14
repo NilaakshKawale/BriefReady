@@ -1,7 +1,9 @@
-"""Pydantic schemas defining the BriefReady analysis output contract."""
+"""Pydantic schemas defining the BriefReady analysis, sharing, and history contracts."""
 
 from typing import Literal
 from pydantic import BaseModel, Field
+
+ProjectType = Literal["general", "marketing_site", "ecommerce", "saas_mvp", "mobile_app"]
 
 
 class ConfirmedItem(BaseModel):
@@ -67,6 +69,7 @@ class BriefAnalysis(BaseModel):
     missing: list[MissingItem]
     brief: EditableBrief
     questions: list[PrioritizedQuestion] = Field(min_length=5, max_length=7)
+    project_type: ProjectType = "general"
 
 
 class AnalyzeRequest(BaseModel):
@@ -74,3 +77,94 @@ class AnalyzeRequest(BaseModel):
 
     raw_request: str = Field(min_length=10, max_length=10000)
     provider: Literal["gemini", "adaption", "auto", "demo"] = "auto"
+    project_type: ProjectType = "general"
+
+
+class ShareCreateRequest(BaseModel):
+    """Request to create an expiring shareable client clarification link."""
+
+    brief: EditableBrief
+    questions: list[PrioritizedQuestion]
+    selected_question_ids: list[int] = Field(default_factory=list)
+    expires_in_hours: int = Field(default=72, ge=1, le=720)
+    freelancer_name: str = Field(default="", max_length=100)
+
+
+class ShareQuestion(BaseModel):
+    """Question shown on a shareable client clarification page."""
+
+    priority: int
+    question: str
+    maps_to: str
+    answer: str = ""
+
+
+class ShareCreateResponse(BaseModel):
+    """Returned after creating a shareable client link."""
+
+    token: str
+    expires_at: str
+    share_path: str
+
+
+class SharePublicView(BaseModel):
+    """Public read/reply payload for a client opening a clarification link."""
+
+    token: str
+    expires_at: str
+    is_expired: bool
+    freelancer_name: str
+    brief: EditableBrief
+    questions: list[ShareQuestion]
+    submitted_at: str | None = None
+    client_name: str = ""
+
+
+class ShareReplyRequest(BaseModel):
+    """Client answers submitted via the shareable clarification link."""
+
+    client_name: str = Field(default="", max_length=100)
+    answers: dict[int, str]
+
+
+class ShareStatusResponse(BaseModel):
+    """Status and merged brief returned to the freelancer polling/checking a share link."""
+
+    token: str
+    expires_at: str
+    submitted_at: str | None = None
+    client_name: str = ""
+    answers: dict[int, str]
+    updated_brief: EditableBrief
+
+
+class HistorySaveRequest(BaseModel):
+    """Opt-in request to save a brief version to workspace history."""
+
+    workspace_key: str = Field(min_length=3, max_length=120)
+    title: str = Field(min_length=1, max_length=160)
+    project_type: ProjectType = "general"
+    raw_request: str = Field(min_length=10, max_length=10000)
+    provider_used: str
+    analysis: BriefAnalysis
+    brief: EditableBrief
+
+
+class HistoryEntrySummary(BaseModel):
+    """Metadata summary for a saved brief version."""
+
+    id: str
+    title: str
+    project_type: ProjectType
+    version: int
+    created_at: str
+    updated_at: str
+    provider_used: str
+
+
+class HistoryEntryDetail(HistoryEntrySummary):
+    """Full saved brief version including raw request and analysis."""
+
+    raw_request: str
+    analysis: BriefAnalysis
+    brief: EditableBrief

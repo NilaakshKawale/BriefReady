@@ -11,3 +11,7 @@ __pycache__/
 # Node / Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Local opt-in SQLite state
+*.db

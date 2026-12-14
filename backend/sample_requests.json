@@ -2,51 +2,221 @@
   {
     "id": "req-01",
     "title": "Vague Marketing Website",
-    "raw_request": "Hi! Can you build a modern website for our dental clinic quickly? It should look clean and professional and let patients reach out to us."
+    "project_type": "marketing_site",
+    "raw_request": "Hi! Can you build a modern website for our dental clinic quickly? It should look clean and professional and let patients reach out to us.",
+    "expected": {
+      "confirmed_quotes": ["website", "dental clinic", "reach out"],
+      "unclear_phrases": ["modern", "quickly", "clean", "professional"],
+      "missing_fields": ["Page / Screen Count", "Budget Range", "Specific Deadline", "Content & Asset Ownership"]
+    }
   },
   {
     "id": "req-02",
     "title": "E-commerce Redesign",
-    "raw_request": "We want to revamp our Shopify store before the holiday sale next month. Needs better UX, faster checkout, and mobile optimization. Budget is flexible if it's worth it."
+    "project_type": "ecommerce",
+    "raw_request": "We want to revamp our Shopify store before the holiday sale next month. Needs better UX, faster checkout, and mobile optimization. Budget is flexible if it's worth it.",
+    "expected": {
+      "confirmed_quotes": ["Shopify", "store", "mobile optimization"],
+      "unclear_phrases": ["next month", "better UX", "faster checkout", "flexible"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Product Catalog & SKUs"]
+    }
   },
   {
     "id": "req-03",
     "title": "SaaS Landing Page",
-    "raw_request": "Need a 5-page marketing site for our AI analytics startup by March 15. Must include Home, Features, Pricing, About, and Contact with HubSpot form integration. We already have brand guidelines."
+    "project_type": "marketing_site",
+    "raw_request": "Need a 5-page marketing site for our AI analytics startup by March 15. Must include Home, Features, Pricing, About, and Contact with HubSpot form integration. We already have brand guidelines.",
+    "expected": {
+      "confirmed_quotes": ["5-page", "by March 15", "HubSpot", "brand guidelines"],
+      "unclear_phrases": [],
+      "missing_fields": ["Budget Range", "Acceptance Criteria"]
+    }
   },
   {
     "id": "req-04",
     "title": "Mobile App MVP",
-    "raw_request": "Looking for someone to build a simple fitness tracking app like Strava but for yoga. Need iOS and Android ASAP. Let me know your quote."
+    "project_type": "mobile_app",
+    "raw_request": "Looking for someone to build a simple fitness tracking app like Strava but for yoga. Need iOS and Android ASAP. Let me know your quote.",
+    "expected": {
+      "confirmed_quotes": ["iOS", "Android", "app"],
+      "unclear_phrases": ["simple", "like Strava", "ASAP"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "App Store & Publishing"]
+    }
   },
   {
     "id": "req-05",
     "title": "Portfolio Site",
-    "raw_request": "Hey, I'm an architect and need an aesthetic portfolio site to showcase 12 projects with high-res photos. Hoping to launch in 3 weeks. Budget around $1,500."
+    "project_type": "marketing_site",
+    "raw_request": "Hey, I'm an architect and need an aesthetic portfolio site to showcase 12 projects with high-res photos. Hoping to launch in 3 weeks. Budget around $1,500.",
+    "expected": {
+      "confirmed_quotes": ["12 projects", "in 3 weeks", "$1,500"],
+      "unclear_phrases": ["aesthetic"],
+      "missing_fields": ["Content & Asset Ownership", "Acceptance Criteria"]
+    }
   },
   {
     "id": "req-06",
     "title": "Restaurant Ordering",
-    "raw_request": "Our cafe needs online ordering and table booking on our website. Nothing too complicated, just something easy for customers to use on phones."
+    "project_type": "ecommerce",
+    "raw_request": "Our cafe needs online ordering and table booking on our website. Nothing too complicated, just something easy for customers to use on phones.",
+    "expected": {
+      "confirmed_quotes": ["website", "online ordering", "table booking"],
+      "unclear_phrases": ["Nothing too complicated"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Payment & Tax Rules"]
+    }
   },
   {
     "id": "req-07",
     "title": "Internal Dashboard",
-    "raw_request": "We need an admin portal for our logistics team to track shipments, export CSV reports, and manage drivers. Should be secure and scalable."
+    "project_type": "saas_mvp",
+    "raw_request": "We need an admin portal for our logistics team to track shipments, export CSV reports, and manage drivers. Should be secure and scalable.",
+    "expected": {
+      "confirmed_quotes": ["portal", "CSV"],
+      "unclear_phrases": ["secure", "scalable"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Auth & User Roles"]
+    }
   },
   {
     "id": "req-08",
     "title": "Event Microsite",
-    "raw_request": "Putting together a conference site for DevFest in October. Needs speaker lineup, schedule, and ticket links. Content will be ready later."
+    "project_type": "marketing_site",
+    "raw_request": "Putting together a conference site for DevFest in October. Needs speaker lineup, schedule, and ticket links. Content will be ready later.",
+    "expected": {
+      "confirmed_quotes": ["site", "Content will be ready"],
+      "unclear_phrases": [],
+      "missing_fields": ["Page / Screen Count", "Budget Range", "Specific Deadline"]
+    }
   },
   {
     "id": "req-09",
     "title": "Nonprofit Donation Site",
-    "raw_request": "Can you refresh our charity website? Right now it feels outdated. We want recurring donations via Stripe and a volunteer signup form."
+    "project_type": "marketing_site",
+    "raw_request": "Can you refresh our charity website? Right now it feels outdated. We want recurring donations via Stripe and a volunteer signup form.",
+    "expected": {
+      "confirmed_quotes": ["website", "Stripe", "recurring donations", "volunteer signup"],
+      "unclear_phrases": ["outdated"],
+      "missing_fields": ["Page / Screen Count", "Budget Range", "Specific Deadline"]
+    }
   },
   {
     "id": "req-10",
     "title": "Course Platform",
-    "raw_request": "I want to sell my 6-week photography course online with video lessons, student login, and quizzes. Need it up and running smoothly before summer."
+    "project_type": "saas_mvp",
+    "raw_request": "I want to sell my 6-week photography course online with video lessons, student login, and quizzes. Need it up and running smoothly before summer.",
+    "expected": {
+      "confirmed_quotes": ["6-week", "video lessons", "student login"],
+      "unclear_phrases": ["smoothly", "before summer"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Auth & User Roles"]
+    }
+  },
+  {
+    "id": "req-11",
+    "title": "B2B SaaS Billing Portal",
+    "project_type": "saas_mvp",
+    "raw_request": "We are launching a multi-tenant B2B analytics web app with role-based access control, Stripe subscriptions, and Slack alerts. Target launch in 8 weeks with a $12,000 budget.",
+    "expected": {
+      "confirmed_quotes": ["web app", "Stripe", "in 8 weeks", "$12,000"],
+      "unclear_phrases": [],
+      "missing_fields": ["Data Model & Integrations", "Acceptance Criteria"]
+    }
+  },
+  {
+    "id": "req-12",
+    "title": "Boutique Bakery E-commerce",
+    "project_type": "ecommerce",
+    "raw_request": "Need an online store for 40 custom cake SKUs with local delivery zip-code rules, Apple Pay checkout, and Instagram feed embed. Want it live soon, budget around $3,500.",
+    "expected": {
+      "confirmed_quotes": ["store", "$3,500"],
+      "unclear_phrases": ["soon"],
+      "missing_fields": ["Specific Deadline", "Shipping & Fulfillment"]
+    }
+  },
+  {
+    "id": "req-13",
+    "title": "Telehealth Mobile App",
+    "project_type": "mobile_app",
+    "raw_request": "Building a mobile app for iOS and Android where patients book video consultations and view prescriptions. Needs to be fast, reliable, and HIPAA-ready.",
+    "expected": {
+      "confirmed_quotes": ["mobile app", "iOS", "Android"],
+      "unclear_phrases": [],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Offline & Push Needs"]
+    }
+  },
+  {
+    "id": "req-14",
+    "title": "Real Estate Agency Site",
+    "project_type": "marketing_site",
+    "raw_request": "Our brokerage needs a clean 8-page website with property search filters, agent bios, and a contact form. Launching by June 1. We have brand guidelines and photos ready.",
+    "expected": {
+      "confirmed_quotes": ["8-page", "website", "contact form", "by June 1", "brand guidelines"],
+      "unclear_phrases": ["clean"],
+      "missing_fields": ["Budget Range", "SEO & Analytics"]
+    }
+  },
+  {
+    "id": "req-15",
+    "title": "Pet Sitting Marketplace MVP",
+    "project_type": "saas_mvp",
+    "raw_request": "Looking to build a two-sided marketplace like Rover for local pet sitters with booking calendar, Stripe payouts, and messaging. Need an MVP quickly.",
+    "expected": {
+      "confirmed_quotes": ["Stripe"],
+      "unclear_phrases": ["like Rover", "quickly"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Auth & User Roles"]
+    }
+  },
+  {
+    "id": "req-16",
+    "title": "Podcast Companion Mobile App",
+    "project_type": "mobile_app",
+    "raw_request": "Want an iOS app for our podcast network with offline episode downloads, bookmarks, and push notifications for new episodes. Budget is $8,000 and we need it in 6 weeks.",
+    "expected": {
+      "confirmed_quotes": ["iOS", "$8,000", "in 6 weeks"],
+      "unclear_phrases": [],
+      "missing_fields": ["App Store & Publishing", "Acceptance Criteria"]
+    }
+  },
+  {
+    "id": "req-17",
+    "title": "Law Firm Rebrand Site",
+    "project_type": "marketing_site",
+    "raw_request": "Our current site looks outdated. We want a modern, professional 6-page website for our law firm with practice area pages and consultation booking.",
+    "expected": {
+      "confirmed_quotes": ["6-page", "website"],
+      "unclear_phrases": ["outdated", "modern", "professional"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Content & Asset Ownership"]
+    }
+  },
+  {
+    "id": "req-18",
+    "title": "Supplement Subscription Store",
+    "project_type": "ecommerce",
+    "raw_request": "Migrating from WooCommerce to Shopify Plus for our 18 supplement products. Need subscription boxes, Klaviyo integration, and faster checkout before Q4.",
+    "expected": {
+      "confirmed_quotes": ["Shopify", "Klaviyo"],
+      "unclear_phrases": ["faster checkout"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Payment & Tax Rules"]
+    }
+  },
+  {
+    "id": "req-19",
+    "title": "CRM Integration & Automation",
+    "project_type": "general",
+    "raw_request": "Need help connecting our Webflow site forms to HubSpot CRM and sending automated Slack notifications to sales reps. Simple workflow, flexible budget.",
+    "expected": {
+      "confirmed_quotes": ["HubSpot", "Slack"],
+      "unclear_phrases": ["Simple", "flexible"],
+      "missing_fields": ["Budget Range", "Specific Deadline", "Acceptance Criteria"]
+    }
+  },
+  {
+    "id": "req-20",
+    "title": "Fitness Studio Booking App",
+    "project_type": "mobile_app",
+    "raw_request": "Our pilates studio wants a mobile app for iOS and Android so members can book classes, buy class packs via Stripe, and get class reminders. Hoping to launch in 10 weeks for $9,500.",
+    "expected": {
+      "confirmed_quotes": ["mobile app", "iOS", "Android", "Stripe", "in 10 weeks", "$9,500"],
+      "unclear_phrases": [],
+      "missing_fields": ["App Store & Publishing", "Acceptance Criteria"]
+    }
   }
 ]

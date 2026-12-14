@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/samples.ts","./src/types.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/samples.ts","./src/types.ts","./src/components/clientshareview.tsx","./src/components/workspacehistorypanel.tsx","./src/utils/exports.ts"],"version":"5.9.3"}

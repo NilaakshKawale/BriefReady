@@ -1,5 +1,6 @@
 """Unit and endpoint tests for BriefReady backend (runs offline without real API calls)."""
 
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 
@@ -12,6 +13,7 @@ from schemas import (
     PrioritizedQuestion,
     UnclearItem,
 )
+import storage
 
 client = TestClient(app)
 
@@ -80,6 +82,7 @@ def test_root_and_health_endpoints():
     assert body["status"] == "ok"
     assert "gemini" in body["providers"]
     assert "adaption" in body["providers"]
+    assert "models" in body
 
 
 def test_analyze_rejects_too_short_input():
@@ -137,7 +140,11 @@ def test_offline_demo_works_without_keys_on_all_samples():
     for sample in samples:
         response = client.post(
             "/api/analyze",
-            json={"raw_request": sample["raw_request"], "provider": "demo"},
+            json={
+                "raw_request": sample["raw_request"],
+                "provider": "demo",
+                "project_type": sample.get("project_type", "general"),
+            },
         )
         assert response.status_code == 200
         body = response.json()
@@ -145,3 +152,119 @@ def test_offline_demo_works_without_keys_on_all_samples():
         assert 5 <= len(body["analysis"]["questions"]) <= 7
         for item in body["analysis"]["confirmed"]:
             assert item["source_quote"].lower() in sample["raw_request"].lower()
+
+
+def test_project_type_templates_tailor_missing_fields():
+    templates_res = client.get("/api/templates")
+    assert templates_res.status_code == 200
+    templates = templates_res.json()
+    assert "ecommerce" in templates
+    assert "saas_mvp" in templates
+
+    ecom_res = client.post(
+        "/api/analyze",
+        json={
+            "raw_request": "We want to revamp our Shopify store next month with better UX.",
+            "provider": "demo",
+            "project_type": "ecommerce",
+        },
+    )
+    assert ecom_res.status_code == 200
+    missing_fields = [m["field"] for m in ecom_res.json()["analysis"]["missing"]]
+    assert "Product Catalog & SKUs" in missing_fields
+    assert "Shipping & Fulfillment" in missing_fields
+
+
+def test_shareable_client_link_lifecycle_and_auto_brief_update(tmp_path, monkeypatch):
+    monkeypatch.setenv("BRIEFREADY_DB_PATH", str(tmp_path / "test_state.db"))
+    sample = _sample_analysis()
+
+    create_res = client.post(
+        "/api/shares",
+        json={
+            "brief": sample.brief.model_dump(),
+            "questions": [q.model_dump() for q in sample.questions],
+            "selected_question_ids": [1, 3],
+            "expires_in_hours": 24,
+            "freelancer_name": "Nilaaksh",
+        },
+    )
+    assert create_res.status_code == 200
+    token = create_res.json()["token"]
+
+    public_res = client.get(f"/api/shares/{token}")
+    assert public_res.status_code == 200
+    assert len(public_res.json()["questions"]) == 2
+    assert public_res.json()["is_expired"] is False
+
+    reply_res = client.post(
+        f"/api/shares/{token}/reply",
+        json={
+            "client_name": "Dr. Patel",
+            "answers": {
+                "1": "May 20, 2026",
+                "3": "$4,000 - $5,000",
+            },
+        },
+    )
+    assert reply_res.status_code == 200
+    updated_brief = reply_res.json()["updated_brief"]
+    assert updated_brief["timeline"] == "May 20, 2026"
+    assert updated_brief["budget"] == "$4,000 - $5,000"
+    assert any("Clarified" in item for item in updated_brief["confirmed_scope"])
+
+    # Simulate expiration -> 410 Gone
+    past = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+    with storage._connect() as conn:
+        conn.execute("UPDATE share_links SET expires_at = ? WHERE token = ?", (past, token))
+        conn.commit()
+    expired_res = client.post(
+        f"/api/shares/{token}/reply",
+        json={"client_name": "Dr. Patel", "answers": {"1": "June 1"}},
+    )
+    assert expired_res.status_code == 410
+
+
+def test_opt_in_workspace_history_versioning(tmp_path, monkeypatch):
+    monkeypatch.setenv("BRIEFREADY_DB_PATH", str(tmp_path / "test_history.db"))
+    sample = _sample_analysis()
+
+    # Requires workspace key
+    unauth = client.get("/api/history")
+    assert unauth.status_code == 401
+
+    payload = {
+        "workspace_key": "my-secret-workspace",
+        "title": "Dental Clinic Site",
+        "project_type": "marketing_site",
+        "raw_request": "Build a modern website for our dental clinic quickly.",
+        "provider_used": "demo (offline)",
+        "analysis": sample.model_dump(),
+        "brief": sample.brief.model_dump(),
+    }
+    v1 = client.post("/api/history", json=payload)
+    assert v1.status_code == 200
+    assert v1.json()["version"] == 1
+
+    v2 = client.post("/api/history", json=payload)
+    assert v2.status_code == 200
+    assert v2.json()["version"] == 2
+    entry_id = v2.json()["id"]
+
+    listing = client.get("/api/history", headers={"X-Workspace-Key": "my-secret-workspace"})
+    assert listing.status_code == 200
+    assert len(listing.json()) == 2
+
+    detail = client.get(
+        f"/api/history/{entry_id}",
+        headers={"X-Workspace-Key": "my-secret-workspace"},
+    )
+    assert detail.status_code == 200
+    assert detail.json()["title"] == "Dental Clinic Site"
+
+    deleted = client.delete(
+        f"/api/history/{entry_id}",
+        headers={"X-Workspace-Key": "my-secret-workspace"},
+    )
+    assert deleted.status_code == 200
+    assert deleted.json()["deleted"] is True
