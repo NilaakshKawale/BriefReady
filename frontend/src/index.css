@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes bat-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bat-wing-up {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bat-wing-down {
+  0%, 49% {
+    opacity: 0;
+  }
+  50%, 100% {
+    opacity: 1;
+  }
+}
+
+.animate-bat-bob {
+  animation: bat-bob 0.9s ease-in-out infinite;
+}
+
+.animate-bat-wing-up {
+  animation: bat-wing-up 0.36s steps(1, end) infinite;
+}
+
+.animate-bat-wing-down {
+  animation: bat-wing-down 0.36s steps(1, end) infinite;
+}
